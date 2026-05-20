@@ -20,7 +20,7 @@ export class LoginPage{
         this.logoutButton = page.getByRole('link', { name: /log out/i });
     }
     async navigate() {
-    const url = process.env.BASE_URL;
+    const url = process.env.BASE_URI;
     if (!url) throw new Error('BASE_URL no está definida en las variables de entorno.');
     await this.page.goto(url);
   }
@@ -30,6 +30,7 @@ export class LoginPage{
     await this.submitButton.click();
   }
   async verifyErrorMessage(expectedText: string) {
+    await this.errorMessage.waitFor({state:'visible',timeout:10000});
     await expect(this.errorMessage).toBeVisible();
     await expect(this.errorMessage).toContainText(expectedText);
   }
