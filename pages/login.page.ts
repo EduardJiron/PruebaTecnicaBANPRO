@@ -1,5 +1,7 @@
 import {Page, Locator, expect} from '@playwright/test'
+import { validatorEnviroment } from '../utils/envValidator';
 
+const env = validatorEnviroment();
 export class LoginPage{
     private page:Page;
     //Selectores
@@ -19,11 +21,9 @@ export class LoginPage{
         this.successHeader = page.locator('h1.post-title');
         this.logoutButton = page.getByRole('link', { name: /log out/i });
     }
-    async navigate() {
-    const url = process.env.BASE_URI;
-    if (!url) throw new Error('BASE_URL no está definida en las variables de entorno.');
-    await this.page.goto(url);
-  }
+      async navigate() {
+    await this.page.goto(env.baseURI);
+    }
   async login(username?: string, password?: string) {
     if (username !== undefined) await this.usernameInput.fill(username);
     if (password !== undefined) await this.passwordInput.fill(password);
